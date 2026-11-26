@@ -1,5 +1,5 @@
 ::: center
-![image](../images/logo.jpg){width="10cm"}\
+![image](./images/logo.jpg){width="10cm"}\
 **Relazione di tirocinio curricolare**\
 **Studente:** Rocco Caliandro\
 **Matricola:** 311428\
@@ -83,7 +83,7 @@ Sono disponibili demo interattive che permettono di sperimentare direttamente le
 Un esempio concreto è rappresentato dall'assistente virtuale di un ipotetico studio dentistico, *\"Sorriso Brillante\"*. La demo, già integrata nella landing page e accessibile al [link](https://www.saleassistant.ai/assistant/studio-dentistico-sorriso-brillante), offre una simulazione realistica dell'interazione tra un potenziale cliente e il chatbot.
 
 <figure id="fig:sorriso-brillante" data-latex-placement="H">
-<img src="../images/image.png" />
+<img src="./images/image.png" />
 <figcaption>Esempio di landing page con chatbot integrato per la demo “Sorriso Brillante”.</figcaption>
 </figure>
 
@@ -618,17 +618,17 @@ L'approccio seguito garantisce robustezza, sicurezza e flessibilità, permettend
 ## Esempi di visualizzazione della scena fatture e organizzazioni
 
 <figure id="fig:admin-organizations" data-latex-placement="H">
-<img src="../images/listaorganizzazione.png" />
+<img src="./images/listaorganizzazione.png" />
 <figcaption>Pagina "Organizzazioni" del pannello Admin: elenco delle organizzazioni di test create (utilizzata per accedere alla scena delle fatture).</figcaption>
 </figure>
 
 <figure id="fig:organization-details" data-latex-placement="H">
-<img src="../images/widgetfattura.png" />
+<img src="./images/widgetfattura.png" />
 <figcaption>Pagina dettaglio organizzazione: pulsante di accesso rapido alla sezione "Visualizza fatture" dal pannello dell’organizzazione.</figcaption>
 </figure>
 
 <figure id="fig:admin-invoices-scene" data-latex-placement="H">
-<img src="../images/fatturalista.png" />
+<img src="./images/fatturalista.png" />
 <figcaption>AdminInvoicesScene: interfaccia per il caricamento di nuove fatture (inserimento Payment ID e selezione PDF) e lista delle fatture già caricate con pulsante "Apri PDF".</figcaption>
 </figure>
 
