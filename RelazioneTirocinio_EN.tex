@@ -1,0 +1,797 @@
+\documentclass[a4paper,12pt]{report}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{
+	left=3cm,
+	right=3cm,
+	top=3cm,
+	bottom=3cm
+}
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\huge\bfseries}{\thechapter}{2em}{}
+\titleformat{\section}[hang]{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[hang]{\normalsize\itshape}{\thesubsubsection}{1em}{}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\lstdefinelanguage{JavaScript}{
+	keywords={break,case,catch,continue,debugger,default,delete,do,else,false,
+		finally,for,function,if,in,instanceof,new,null,return,switch,this,
+		throw,true,try,typeof,var,let,const,while,with},
+	keywordstyle=\color{blue}\bfseries,
+	ndkeywords={class,export,boolean,throw,implements,import,this},
+	ndkeywordstyle=\color{magenta}\bfseries,
+	identifierstyle=\color{black},
+	sensitive=false,
+	comment=[l]{//},
+	morecomment=[s]{/*}{*/},
+	commentstyle=\color{gray}\ttfamily,
+	stringstyle=\color{red}\ttfamily,
+	morestring=[b]',
+	morestring=[b]",
+	morestring=[b]`,
+}
+\lstset{
+	basicstyle=\ttfamily\footnotesize, % Smaller font
+	breaklines=true,                   % Wrap long lines
+	columns=fullflexible
+}
+
+\begin{document}
+	% Title Page
+	\thispagestyle{empty}
+	\vspace*{2cm}
+	\begin{center}
+		\includegraphics[width=10cm]{logo.jpg}\\[1cm]
+		{\LARGE\textbf{Curricular Internship Report}}\\[1.5cm]
+		{\large \textbf{Student:} Rocco Caliandro}\\[0.3cm]
+		{\large \textbf{Student ID:} 311428}\\[0.3cm]
+		{\large \textbf{Degree Program:} Computer Engineering}\\[0.3cm]
+		{\large \textbf{Academic Supervisor:} Edgar Ernesto Sanchez}\\[0.3cm]
+		{\large \textbf{Company Supervisor:} Antonio Giordano}\\[1.5cm]
+		{\large \textbf{Academic Year:} 2024/2025}\\[1cm]
+		{\large Politecnico di Torino}
+	\end{center}
+	\vfill
+	\newpage
+	
+	\chapter*{Summary}
+	\addcontentsline{toc}{chapter}{Summary}
+	This report describes the curricular internship carried out at \textbf{Fragments S.r.l.} (\textbf{Getapper}) as part of the Bachelor's degree program in \textbf{Computer Engineering} at Politecnico di Torino. The internship, lasting \textbf{300 hours} (12 CFU), was carried out almost entirely remotely from \textbf{June 9, 2025 to August 27, 2025}. The main objective was to acquire and consolidate skills in \textit{full-stack} web application development using \textbf{JavaScript/TypeScript}, \textbf{React.js}, \textbf{Node.js}, and \textbf{NextJS}.
+	The methodology consisted of an initial training phase, during which the intern studied the educational material provided by the company for a period equal to approximately 25\% of the total hours. The second, more practical phase was dedicated to web application development.
+	Activities generally took place in a collaborative work environment through various communication channels. Among the platforms used were: \textbf{Git} and \textbf{GitHub} for code management, the \textbf{BMT} platform for planning and logging attendance calendars, and finally \textbf{Slack} for synchronous and asynchronous communication with the team.
+	The main results achieved include the implementation of multiple front-end and back-end modules, in addition to participating in a development team and applying software engineering principles such as task-based work organization, agile methodologies, and attention to code quality.
+	In conclusion, the internship made it possible to consolidate theoretical knowledge learned during university studies, apply it in a real working environment, and learn new foundations and methods. Moreover, this opportunity fostered personal and professional growth, certainly representing a solid foundation for new personal and career opportunities.
+	
+	\tableofcontents
+	\listoffigures
+	
+	\chapter{Introduction}
+	% Chapter
+	\section{Company Overview}
+	The internship was carried out at \textbf{Fragments S.r.l.}, which operates commercially under the brand name \textbf{Getapper}, a company specializing in the development of web and mobile applications. Its internal organization is divided into four main departments:
+	\begin{itemize}[label=\(\triangleright\), left=0pt, labelsep=0.5em]
+		\item \textbf{Academy}, dedicated to the technical training of students and professionals;
+		\item \textbf{Lab}, focused on research and development of innovative solutions;
+		\item \textbf{Core}, engaged in developing turnkey web projects for clients;
+		\item \textbf{Consulting}, which provides consulting and body rental services for companies and intermediaries.
+	\end{itemize}
+	
+	The initial phase involved the intern in the \textbf{Academy} department, which offers a comprehensive training program aimed at young developers. This program provides learning materials in various formats and a \textbf{Slack} communication channel to start interacting and clarify any doubts.
+	The training path covered the study of the following topics:
+	\begin{itemize}[label=\(\triangleright\), left=0pt, labelsep=0.5em]
+		\item \textbf{JavaScript} and \textbf{TypeScript} (\textasciitilde13 hours)
+		
+		\item \textbf{React.js} (\textasciitilde15 hours)
+		
+		\item \textbf{Node.js} - \textit{REST API} (\textasciitilde5 hours)
+		
+		\item \textbf{NextJS} - GeNYG (\textasciitilde40 hours)
+		
+		\item \textbf{Git} (\textasciitilde2 hours)
+		
+		\item \textbf{GitHub} and project management on GitHub
+		
+		\item Guide on the Story Points system
+		
+		\item Introduction to \textbf{SaleAssistant AI} (the internship project)
+	\end{itemize}
+	Company training materials and presentations were used to study and explore these topics in depth; their references are listed in the bibliography (\cite{js_ts}, \cite{react}, \cite{node_rest}, \cite{next_genyg}, \cite{git}, \cite{github}, \cite{storypoints}, \cite{saleassistant}).
+	
+	Once the training phase was completed, activities continued in the \textbf{Lab} department, dedicated to research and development. This transition represented an important growth opportunity, as it allowed the practical application of the skills acquired in the first phase. In this context, work focused on integrating innovative tools in the field of artificial intelligence, such as the \textbf{OpenAI} APIs, which form the basis of language models like \textbf{ChatGPT}. These technologies were used within Getapper's new pilot project: \textbf{Sale Assistant}.
+	
+	\section{Project Overview: SaleAssistant}
+	
+	The vision behind this project stems from the need to leverage the latest artificial intelligence technologies in a business context. \textbf{Sale Assistant} is an always-active virtual sales assistant: it converses with customers, answers questions, collects data, and turns them into concrete opportunities.
+	It acts as a true digital salesperson, available 24/7 in over 80 languages through multilingual support. The solution is fully customizable and sends qualified leads in real time directly to the client's inbox.
+	
+	The product is designed for the \textbf{B2B} market, targeting primarily businesses and freelancers. Offered under a \textit{SaaS} (Software as a Service) model, the solution includes a website and a platform accessible via subscription. The main goal is to enable clients to create dedicated virtual assistants specialized for their own sales processes. Assistants are not generic, but tailored to meet specific business needs, particularly in \textbf{lead generation}, i.e., generating new potential customers.
+	In short, the assistant:
+	\begin{itemize}
+		\item Answers FAQs (for example: opening hours, pricing, and services);
+		\item Collects contacts (name, email, phone number, address);
+		\item Encourages action with targeted offers and incentives;
+		\item Sends leads in real time to the client's email inbox;
+		\item Integrates with external applications such as websites, social networks, WhatsApp, and Google Maps.
+	\end{itemize}
+	
+	\subsection{Technology and Application Architecture}
+	
+	The project was developed primarily with \textbf{Next.js} and is structured into three main Single Page Applications (SPAs):
+	
+	\begin{itemize}
+		\item \textbf{Admin}: administrative portal for managing clients, organizations, virtual assistants, and subscriptions;
+		\item \textbf{App}: user dashboard used by clients to configure assistants and view statistics;
+		\item \textbf{ChatBot}: SPA dedicated to managing the Redux store, also used by static Next.js pages.
+	\end{itemize}
+	
+	\subsection{Demo and Operation}
+	Interactive demos are available to directly experience the features of \textbf{Sale Assistant}. 
+	
+	A concrete example is the virtual assistant for a hypothetical dental practice, \textit{"Sorriso Brillante"}.
+	The demo, already integrated into the landing page and accessible at this 
+	\href{https://www.saleassistant.ai/assistant/studio-dentistico-sorriso-brillante}{link}, 
+	provides a realistic simulation of the interaction between a potential customer and the chatbot.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{image.png}
+		\caption{Example of a landing page with integrated chatbot for the “Sorriso Brillante” demo.}
+		\label{fig:sorriso-brillante}
+	\end{figure}
+	
+	The demo highlights several key elements:
+	\begin{itemize}
+		\item A simple and intuitive interface that invites the user to start the conversation;
+		\item The chatbot's ability to provide real-time answers to frequently asked questions and contact requests;
+		\item The assistant's responsiveness in collecting essential information from the potential customer (personal details and reason for contact) and proposing to schedule an appointment.
+	\end{itemize}
+	
+	\chapter{Activities and Tasks Performed}
+	\section{Task 1 - Home Page UI Improvement}
+	
+	\subsection{Task Description}
+	The main objective of the first task was to update and improve the user interface (UI) of the \textit{landing page} on \texttt{https://www.saleassistant.ai/}, in order to make it more modern, engaging, and consistent with the standards of top 2025 SaaS products.
+	The activity was organized into the following main steps:
+	\begin{enumerate}
+		\item \textbf{Header and \textit{Hero Section}}
+		\begin{itemize}
+			\item Introduction of a background with a parallax effect on \textit{scroll};
+			\item Inclusion of a representative screenshot of the platform and the chat widget;
+			\item Use of clear Calls-to-Action (CTAs): ``Provalo ora'' (Try it now) and ``Guarda la demo'' (Watch the demo).
+		\end{itemize}
+		
+		\item \textbf{Pricing Section}
+		\begin{itemize}
+			\item Creation of three clearly distinct cards to present the pricing plans;
+			\item Highlighting of the recommended plan through visual emphasis;
+			\item Introduction of animations on mouse \textit{hover} and upon entering the \textit{viewport}, i.e., when a page element enters the visible area of the user's screen.
+		\end{itemize}
+		
+		\item \textbf{Feature Section}
+		\begin{itemize}
+			\item Presentation of core features with a responsive grid layout;
+			\item Application of motion effects to increase page dynamism.
+		\end{itemize}
+		
+		\item \textbf{FAQ Section}
+		\begin{itemize}
+			\item Implementation of the frequently asked questions (FAQ) section with an \textit{accordion} structure;
+			\item Smooth and accessible handling of expanding and collapsing answers.
+		\end{itemize}
+		
+		\item \textbf{Footer}
+		\begin{itemize}
+			\item Inclusion of basic information and links to major social networks;
+			\item Layout consistency with the rest of the page.
+		\end{itemize}
+	\end{enumerate}
+	
+	Overall, these improvements made the page clearer, more interactive, and aligned with the \textit{best practices} of modern SaaS applications.
+	
+	\subsection{Technologies and Libraries Used}
+	
+	The landing page was developed with \textbf{Next.js} and \textbf{Material-UI (MUI)}, integrating the following libraries to optimize the user experience:
+	
+	\begin{itemize}
+		\item \textbf{framer-motion}: for smooth entrance, hover, and \textit{scroll} animations;
+		\item \textbf{react-scroll-parallax}: for simple parallax effects;
+		\item \textbf{@mui/icons-material}: for standard icons consistent with the design system;
+		\item \textbf{react-intersection-observer}: for \textit{on-scroll} animations triggered upon entering the \textit{viewport};
+		\item \textbf{react-accordion}: for managing FAQs with dynamic opening and closing.
+	\end{itemize}
+	
+	Integrating these libraries ensured a modern, responsive, and accessible design, significantly improving the end-user experience.
+
+	\subsection{Analysis of the Initial State}
+	
+	The initial version of the homepage had several stylistic and functional limitations, which were addressed during the redesign process. The main issues identified included:
+	
+	\begin{itemize}
+		\item Static layout;
+		\item Poorly defined visual hierarchy;
+		\item Features presented through plain text blocks decorated with emojis;
+		\item Absence of animations and interactive components;
+		\item Lack of an FAQ section;
+		\item Low user engagement;
+		\item Suboptimal visual consistency across sections.
+	\end{itemize}
+	
+	The redesign process introduced a clearer and more modern structure, enriched with interactive components and appealing visual elements, making the page noticeably more effective and engaging. However, it must be acknowledged that the product, although solid, cannot yet be considered final.
+	The main updated components are documented in Appendix~\ref{app:ui-homepage}, which shows the final screenshots and directly demonstrates the outcome of the work carried out.
+	
+	\subsection{General Guidelines and Git Workflow}
+	
+	The task was initiated by opening a dedicated issue (\#554) created by the company supervisor. The project repository was cloned locally and a dedicated branch (\texttt{feature/improve-homepage-ui}) was then created via the \texttt{git checkout} command to develop the new features.
+	
+	During development, frequent commits with descriptive messages were made to ensure change traceability and facilitate code review.
+	
+	At the end of development, a code review was requested from the company supervisor (\texttt{antoniogiordano}) by creating a dedicated pull request (\#560). The feedback received required updating the social media links in the Footer. After integrating the requested changes, the branch was merged.
+
+	This workflow ensured an orderly and collaborative management of development activities, promoting clarity, traceability, and code quality.
+	
+	\subsection*{Technical Note on the \texttt{PlanCard} Component}
+	The \texttt{PlanCard} component was extended compared to the previous version to support future expansions by introducing:
+	\begin{itemize}
+		\item Optional props, \texttt{chats} and \texttt{contacts}, to display plan limits or metrics;
+		\item Boolean prop \texttt{recommended} to control the ``Recommended'' (``Consigliato'') badge;
+		\item Entrance and hover animations via \texttt{framer-motion} (scale, fade, vertical movement);
+		\item Use of the MUI theming system and the \texttt{alpha()} helper for dynamic shadows;
+		\item Memoization (\texttt{React.memo}) to minimize unnecessary re-renders.
+	\end{itemize}
+	The refactoring thus made the pricing section more expressive and ready for future extensions.
+	
+	\subsection{Task 1.1 - Home Page Mobile Implementation}
+	After the first merge of the new desktop version, it emerged that the rendering on mobile devices was not yet optimized. While waiting for a new assignment, a new issue (\#573) was opened and a dedicated branch was created to complete the responsive adaptation. The work focused solely on visual appearance and layout, without introducing additional features. Specifically, the following changes were made:
+	\begin{itemize}
+		\item Applied MUI breakpoints for typography, spacing, and sizing;
+		\item Adapted certain layouts (from horizontal to vertical on small screens);
+		\item Resized buttons and graphic elements;
+		\item Repositioned the ``Recommended'' badge on \texttt{PlanCard} to prevent overlaps;
+		\item Replaced some fixed values with more fluid units.
+	\end{itemize}
+	The result is a more readable mobile version consistent with the desktop one, improving usability on smartphones and tablets.
+	
+	\newpage
+	\section{Task 2 - Adding Assistant Statistical Charts (Admin)}
+	\subsection{Task Description}
+	The main objective of the second task was to implement chat and prospect statistics for each assistant through reusable charts, with the ability to select a date range, inside a dedicated scene of the admin SPA. Specifically, each assistant has a page with a bar chart (chats and prospects per day, month, or year) and a calendar chart for temporal distribution. Finally, data dynamically updates when the selected range changes. Access is provided through a button with a BarChart icon in the \texttt{AssistantsList} list.
+	
+	\subsection{Technologies and Libraries Used}
+	This section was developed with \textbf{Next.js} and \textbf{Material-UI (MUI)}, integrating:
+	
+	\begin{itemize}
+		\item \textbf{nivo.rocks/bar}: for the bar chart;
+		\item \textbf{nivo.rocks/calendar}: for the calendar chart;
+		\item \textbf{@mui/x-date-pickers}: to handle the date form.
+	\end{itemize}
+	\subsection{GeNYG Initialization}
+	
+	To start the task related to statistical charts, it was essential to use the commands of the \textbf{GeNYG} generator, an internal tool developed by Getapper (based on Yeoman) that automates the creation of files, components, scenes, and APIs in Next.js projects. This approach ensured fast and orderly code scaffolding.
+	
+	The main operations carried out with GeNYG were:
+	
+	\begin{itemize}
+		\item \textbf{Creation of the BarChart and CalendarChart components} \\
+		Initially, \texttt{index.tsx} and \texttt{index.hooks.tsx} files were created to work on a possible solution. However, according to the required specifications, the structure was modified to use only \texttt{BarChart.tsx} and \texttt{CalendarChart.tsx}. \\
+		These components accept dynamic props (\texttt{data}, \texttt{colors}, \texttt{labels}, \texttt{onClick}, etc.), promoting reusability in other modules or contexts as well (for example, on the client side).
+		\\[0.5em]
+		Command used:
+		\begin{lstlisting}[language=bash]
+yo g-next:comp
+		\end{lstlisting}
+		Path:
+		\begin{itemize}
+			\item \texttt{/components/common/charts/BarChart.tsx}
+			\item \texttt{/components/common/charts/CalendarChart.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creation of the dedicated assistant admin scene} \\
+		A specific scene (\texttt{AdminAssistantChartsScene}) was generated to allow viewing and filtering statistics for each assistant. This was done using the command:
+		\begin{lstlisting}[language=bash]
+yo g-next:scene
+		\end{lstlisting}
+		Path:
+		\begin{itemize}
+			\item \texttt{src/spas/admin/scenes/AdminAssistantChartsScene/index.tsx}
+			\item \texttt{src/spas/admin/scenes/ \linebreak AdminAssistantChartsScene/index.hooks.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creation of the AJAX call to retrieve filtered statistics} \\
+		To handle communication between frontend and backend and retrieve filtered data, a dedicated AJAX module was created. The command used was:
+		\begin{lstlisting}[language=bash]
+yo g-next:ajax
+		\end{lstlisting}
+		Path:
+		\begin{itemize}
+			\item \texttt{src/spas/admin/redux-store/extra-actions/apis/ \linebreak get-admin-assistants-stats-by-assistant-id/index.tsx}
+			\item \texttt{src/spas/admin/redux-store/extra-actions/apis/index.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creation of the backend API endpoint to retrieve the data} \\
+		To complete the flow, the backend endpoint responsible for aggregating the requested statistical data was generated. This operation was also performed via GeNYG:
+		\begin{lstlisting}[language=bash]
+yo g-next:api
+		\end{lstlisting}
+		Path:
+		\begin{itemize}[leftmargin=1.5em]
+			\item \texttt{src/pages/api/admin/assistants/[assistantId]/stats/index.ts}
+			\item \texttt{src/endpoints/get-admin-assistants-stats-by-assistant-id}
+		\end{itemize}
+	\end{itemize}
+	
+	This process provided a solid and modular foundation for the subsequent implementation of the charts and filtering logic, reducing development time and minimizing errors from manual file creation.
+	
+	\subsection{Bar Chart Component}
+	
+	\hyperref[fig:bar-chart]{Figure~\ref{fig:bar-chart}} illustrates the implementation of the bar chart, built using the \texttt{@nivo/bar} library mentioned earlier among the technologies used. This component displays, for each assistant, the number of \textbf{prospects} and \textbf{chats} aggregated by day, month, or year, based on the interval selected via the \textit{date picker} (start date and end date).
+	The chosen time periods are represented on the horizontal axis, while the number of recorded events is shown on the vertical axis. The bars follow the primary corporate colors, in light shades of blue, to clearly distinguish between prospects and chats.
+	The component is interactive: hovering over a bar displays a dynamic \textit{tooltip} that follows the cursor and details the information for the selected date. This feature makes granular data analysis easier.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.95\textwidth]{barchart.png}}
+		\caption{Bar chart: chat and prospect trend per assistant, period filter.}
+		\label{fig:bar-chart}
+	\end{figure}
+	
+	\subsection{Calendar Chart Component}
+	
+	\hyperref[fig:calendar-chart]{Figure~\ref{fig:calendar-chart}} shows the implementation of the calendar chart, developed using the \texttt{@nivo/calendar} library. This component allows analyzing, for each assistant, the daily distribution of chats or prospects over an entire year, providing an immediate overview of active days, the peak value reached, and the reference period. These data can be updated dynamically via a date range filter and a dropdown menu that lets the user choose the type of data to display (chats or prospects).
+	
+	The color representation uses different shades of blue, matching the primary corporate color: cell color intensity varies according to the amount of recorded activity, giving a clear visual indication of peaks and high-interaction periods. The design recalls GitHub's well-known contribution calendar, supporting quick and intuitive reading of the data.
+	
+	The component is also interactive: hovering over a cell displays a \textit{tooltip} that follows the cursor and shows the details for the selected date, facilitating point-by-point inspection and data consultation.
+	For further visual examples of the UI and the charts scene, refer directly to \hyperref[app:ui-homepage]{Appendix~\ref{app:ui-homepage}}.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.95\textwidth]{calendarchart.png}}
+		\caption{Calendar chart: daily distribution of chats/prospects, period summary, and active days.}
+		\label{fig:calendar-chart}
+	\end{figure}
+	
+	\subsection{General Guidelines and Git Workflow}
+	The task was initiated by opening a dedicated issue (\#561) created by the company supervisor. The project repository was cloned locally and a dedicated branch (\texttt{feature/561-admin-assistants-charts}) was created via the \texttt{git checkout} command to develop the new features.
+	During development, frequent commits with descriptive messages were made to ensure change traceability and facilitate code review.
+	At the end of development, a code review was requested from the company supervisor (\texttt{antoniogiordano}) by creating a dedicated pull request (\#572).
+	
+	This workflow ensured an orderly and collaborative management of development activities, promoting clarity, traceability, and code quality.
+	
+	\subsection{Final Considerations}
+
+	The second task represented a first genuine \textit{full-stack} approach, featuring a substantial backend portion and a simpler frontend part, already tackled in the first task. The activity made it possible to understand the importance of interconnections across backend modules, particularly endpoint management and the integration of new packages in \texttt{package.json}, both essential for the proper functioning of the application.
+	
+	In the context of collaborative work, it became necessary to review and improve several key files, including:
+	
+	\begin{itemize}
+		\item \texttt{src/spas/admin/redux-store/slices/assistant/assistant.selectors.ts}
+		\item \texttt{src/models/server/Chat/index.ts}
+		\item \texttt{src/models/server/Prospect/index.ts}
+	\end{itemize}
+	
+	These interventions helped strengthen test effectiveness and overall product quality, demonstrating the importance of continuous attention to code maintenance and evolution.
+	
+	\subsection*{Technical Note on the TASK:PopulateTestData Component}
+	
+	During the implementation of the statistical charts, it was necessary to have mock data distributed over a sufficiently long time span to ensure proper visualization of aggregations in the charts. For this reason, the \texttt{populate-test-data} function (\texttt{src/tasks/populate-test-data/index.ts}) was updated with the following changes:
+	
+	\begin{itemize}
+		\item Generation of chats and prospects with random creation dates spread over roughly one year, so as to cover different time intervals (day, month, year).
+		\item Association of the generated data with different test assistants, simulating realistic scenarios.
+		\item Insertion of a default base instruction where necessary, to allow proper creation of mock assistants.
+	\end{itemize}
+	
+	This procedure made it possible to effectively validate the aggregation logic and the visual rendering of the developed chart components. In particular, it allowed testing the behavior of filters and date range selections, ensuring that the charts represented data accurately and completely.
+	
+	\newpage
+	\section{Task 3 - PDF Invoice Management for Subscriptions (Admin)}	
+	\subsection{Task Description}
+	The main objective of the third task was to allow, exclusively from the \textbf{Admin} panel, uploading and viewing PDF invoices associated with an organization's enrollment and subscription.
+	For every organization with an active subscription, it is possible to: upload one or more invoices, view the list of uploaded invoices, and access the PDFs via a signed URL.
+	
+	\subsection{Technologies Used}
+	
+	For the Admin-side PDF invoice upload and viewing feature, specific technologies and tools were introduced with the goal of ensuring \textbf{security}, \textbf{ease of use}, and \textbf{reliability} in accessing documents.
+	
+	\begin{itemize}
+		\item \textbf{AWS S3}: used as cloud storage for invoice PDF files. Integration with S3 makes it possible to store documents securely and manage access via temporary links.
+		\item \textbf{MongoDB}: used for persisting invoice-related data, such as identifiers, payment ID, and file path.
+		\item \textbf{Yup}: adopted for API-side input validation, in particular to ensure that only PDF files and valid data are accepted.
+		\item \textbf{UUID}: used to generate unique document identifiers, avoiding conflicts or collisions.
+		\item \textbf{Moment.js and Moment-timezone}: used to format invoice upload and display dates.
+	\end{itemize}
+	
+	Thanks to these technologies, it was possible to implement a secure and simple flow: the admin can upload the PDF invoice via a temporary link, details are saved in MongoDB, and the file can be opened securely through a signed URL. The system was designed to be easily extensible and compliant with the security standards required when handling sensitive documents.
+	
+	\subsection{GeNYG Initialization}
+	
+	To start Task 3 on managing PDF invoices for subscriptions, using the \textbf{GeNYG} generator was essential—an internal tool that automates creating files, endpoints, and scenes in Next.js projects. This approach ensured clean code scaffolding and stronger consistency between frontend and backend parts.
+	
+	The main operations carried out with GeNYG were:
+	
+	\begin{itemize}
+		\item \textbf{Creation of the AdminInvoicesScene scene} \\
+		A dedicated scene was generated inside the admin panel, accessible at \texttt{/admin/organization/[organizationId]/invoices}, which allows uploading new PDF invoices and viewing the list of existing ones. The component structure was scaffolded using GeNYG commands, ensuring a modular separation between logic, UI, and dedicated hooks.
+		
+		\item \textbf{Creation of REST API endpoints} \\
+		The following endpoints were generated via GeNYG:
+		\begin{itemize}
+			\item 
+			\begin{lstlisting}[language=bash]
+POST /api/admin/organizations/:organizationId/invoices
+			\end{lstlisting}
+			PDF invoice upload; the file is saved on AWS S3, while metadata (UUID, paymentId, filePath, created) is stored in MongoDB inside the organization's active subscription.
+			
+			\item 
+			\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices
+			\end{lstlisting}
+			Retrieval of the list of uploaded invoices, sorted by date.
+			
+			\item
+			\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices/:invoiceId/url
+			\end{lstlisting}
+			Generation of a signed URL for secure PDF download via AWS S3.
+		\end{itemize}
+		Handler, interface, and validation files were generated and organized consistently with the project structure.
+		
+		\item \textbf{Integration with Redux and asynchronous actions}\\
+		Dedicated action creators and AJAX calls were generated to manage the flow of uploading, listing, and opening PDF invoices from the admin scene.
+		
+		\item \textbf{AWS S3 configuration and S3InvoiceManager module}\\
+		Configured AWS parameters (bucket, credentials, region) and created the \texttt{S3InvoiceManager} module, responsible for generating signed URLs for secure PDF upload and viewing.
+		
+		\item \textbf{Definition of validations}\\
+		Implemented validation rules using \texttt{yup} (for instance, checking that the file is actually a PDF) and the corresponding interfaces to ensure data robustness between frontend and backend.
+		
+		\item \textbf{Implementation of test and data population functions}\\
+		Added specific scripts (\texttt{create-test-subscription}, \texttt{populate-test-data}) to test invoice uploading and viewing functionality on test organizations.
+		
+		\item \textbf{Definition of Invoice models and interfaces}\\
+		Created the \texttt{Invoice} (backend), \texttt{InvoiceFe} (frontend), and \texttt{InvoiceCommon} (shared) models, each typing the main fields (\texttt{\_id}, \texttt{organizationId}, \texttt{subscriptionId}, \texttt{paymentId}, \texttt{filePath}, \texttt{created}) along with the corresponding interfaces for API-to-UI communication.
+	\end{itemize}
+
+	This methodology yielded a solid, scalable, and easily maintainable foundation, reducing development time and minimizing errors tied to manual file creation.
+		
+	
+	\subsection{General Guidelines and Git Workflow}
+	The task was initiated by opening a dedicated issue (\#576) created by the company supervisor. The project repository was cloned locally and a dedicated branch (\texttt{feature/576-gestione-fatture-PDF/admin}) was created via the \texttt{git checkout} command to develop the new features.
+	During development, frequent commits with descriptive messages were made to ensure change traceability and facilitate code review.
+	At the end of development, a code review was requested from the company supervisor (\texttt{antoniogiordano}) by creating a dedicated pull request (\#580).
+	This workflow ensured an orderly and collaborative management of development activities, promoting clarity, traceability, and code quality.
+	
+	\chapter{Conclusions}
+	
+	The internship represented an important opportunity for professional and personal growth. I chose to include the internship in my study plan with the goal of learning new topics and bridging some practical gaps. This choice, however, was not without difficulties: the first real challenge was finding a suitable curricular internship, a process that required significant time and effort in searching and selecting among available opportunities.
+	Despite the initial difficulties, the experience proved to be very interesting, allowing me to concretely apply the theoretical knowledge acquired during my studies and to consolidate \textit{full-stack} web development skills. Working on the three main tasks allowed me to explore different areas of the development process:
+	\begin{itemize}
+		\item \textbf{Task 1}: I developed and improved user interface components, focusing on responsive design and usability. This task represented a fully frontend approach, where the focus was on visual aspects and user experience.
+		\item \textbf{Task 2}: I built reusable components and integrated backend aggregations to supply data to the charts. Here the first difficulties emerged in connecting and managing communication across different components, API endpoints, models, and databases—the core of backend logic. I also learned a great deal through mistakes and fixes.
+		\item \textbf{Task 3}: I implemented a complete flow for securely uploading and viewing PDFs, handling metadata management, signed URLs on AWS S3, and persistence on MongoDB. This task allowed me to experiment with a fully full-stack approach, working on both frontend and backend and gaining greater confidence and proficiency.
+	\end{itemize}
+	I consider this experience a stimulating and educational challenge, which allowed me to learn primarily through direct practice, concretely adopting the \textit{learning-by-doing} principle. This helped me master programming skills that, with practice and experience, become almost automatic.
+	In conclusion, I believe this internship has truly opened many possibilities for my future career and for potential new collaborations.
+	
+	\appendix
+	\chapter{Appendix A}
+	\label{app:ui-homepage}
+	
+	\section{Main Landing Page Components}
+	
+	Below are screenshots of the main landing page components as they appear at the end of the redesign and development activity.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{new_homepage.png}}
+		\caption{Updated Hero / Landing page: clear CTAs, modern layout, background graphic elements.}
+		\label{fig:homepage-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{newpricelegends.png}}
+		\caption{Pricing Section: cards with “Recommended” (“Consigliato”) badge, metrics, animations, and call-to-action.}
+		\label{fig:pricing-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{layout.png}}
+		\caption{Feature Section: responsive icon grid and animations.}
+		\label{fig:features-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{faq.png}}
+		\caption{FAQ Section: accordion structure for frequently asked questions.}
+		\label{fig:faq-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{new_footer.png}}
+		\caption{Footer: social links, legal references, and uniform layout.}
+		\label{fig:footer-final}
+	\end{figure}
+	
+	\section{Code Example: PlanCard with the "Recommended" Badge}
+	
+	The following snippet shows how the “Recommended” (“Consigliato”) badge is handled in the updated version of \texttt{PlanCard}.  
+	On desktop, the badge appears above the card, whereas on mobile it is displayed inside the card itself.  
+	This behavior is managed through the \texttt{isMobile} variable, obtained via Material-UI's \texttt{useMediaQuery}.
+	
+\begin{lstlisting}[language=JavaScript, caption={Responsive handling of the "Consigliato" (Recommended) badge in PlanCard}]
+{recommended && !isMobile && (
+	<Typography
+	variant="caption"
+	sx={{
+			position: "absolute",
+			top: -12,
+			left: "50%",
+			transform: "translateX(-50%)",
+			background: "#1f3340",
+			color: "#ffffff",
+			px: 2,
+			py: 0.5,
+			borderRadius: 2,
+			fontWeight: "bold",
+			fontSize: 15,
+			zIndex: 2,
+			pointerEvents: "none",
+	}}
+	>
+	Consigliato
+	</Typography>
+	)}
+...
+<Stack spacing={2} alignItems="center" sx={{ pt: recommended && isMobile ? 0 : 2 }}>
+{recommended && isMobile && (
+	<Typography
+	variant="caption"
+	sx={{
+			background: "#1f3340",
+			color: "#ffffff",
+			px: 2,
+			py: 0.5,
+			borderRadius: 2,
+			fontWeight: "bold",
+			fontSize: 15,
+	}}
+	>
+	Consigliato
+	</Typography>
+	)}
+{/* other elements */}
+</Stack>
+	\end{lstlisting}
+
+	\chapter{Appendix B}
+	
+	\section{Visual Examples of the Assistants and Statistics Scene}
+	
+	Below are some illustrative screenshots of the administrator-side statistics interface, useful for showing how the main features are managed and accessed.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.33\textwidth]{pannelloamministrativoadmin.png}}
+		\caption{Admin tools administrative panel}
+	\end{figure}
+		
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{assistantlist.png}}
+		\caption{Summary box of general statistics per assistant: total chats, total prospects}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{aggiuntabutton.png}}
+		\caption{Additional “View Statistics” (“Visualizza Statistiche”) button in the assistants list, providing direct access to the statistical charts.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{menuassistant.png}}
+		\caption{Assistant control menu: access to editing, statistics viewing, and time-range selection functions.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{generalstat.png}}
+		\caption{General statistics box: total chats, total prospects, chat/prospect average, and active periods.}
+	\end{figure}
+	
+	
+	\section{Fix for the Redux Selector \texttt{getAssistantsList}}
+	
+	During the development of the assistant statistics, an issue emerged in the \texttt{getAssistantsList} selector, originally implemented by a colleague. The previous version, shown below, simply returned the list of assistants as stored in the Redux state without ensuring any validation or robust typing, exposing the code to the risk of null or undefined values:
+	
+	\begin{lstlisting}[language=JavaScript, caption={Original selector (non-robust version)}]
+import { RootState } from "@/spas/admin/redux-store";
+import { createSelector } from "@reduxjs/toolkit";
+import { AssistantFe } from "@/models/client/AssistantFe";
+import { stat } from "node:fs";
+
+export const getAssistantsList = createSelector(
+(state: RootState) => state?.assistant?.list ?? [],
+);
+	\end{lstlisting}
+	
+	Following a review, a new, more structured selector was introduced incorporating a threefold check:
+	
+	\begin{itemize}
+		\item Explicit mapping of list items as instances of \texttt{AssistantFe}, ensuring proper frontend typing.
+		\item Filtering of assistants via validation on the \texttt{\_id} identifier, accepting only those matching a 24-character string (the typical MongoDB ObjectId format).
+		\item Prevention of null or undefined return values, avoiding runtime errors and making the UI more stable.
+	\end{itemize}
+	
+	\begin{lstlisting}[language=JavaScript, caption={Fixed and robust selector}]
+export const getAssistantsList = createSelector(
+(state: RootState) => state?.assistant?.list ?? [],
+(assistants) =>
+assistants
+.filter(
+(assistant) =>
+typeof assistant._id === "string" && assistant._id.length === 24,
+)
+.map((assistant) => new AssistantFe(assistant)),
+);
+	\end{lstlisting}
+	
+	This change overcame the limitations of the previous version, ensuring greater robustness and reliability in data handling. The updated selector prevented null values from being returned and enabled proper rendering of information in the chart components and scenes dedicated to assistant statistics.
+	
+	\textit{Note:} This kind of approach proved particularly useful in collaborative work environments, where code quality and validation play a central role in application stability.
+ 
+	\section*{API Endpoint Implementation: Statistics per Assistant}
+	
+	API endpoints act as the point of contact between frontend and backend, enabling secure and structured data communication and exchange. In particular, a RESTful endpoint exposes specific application features, such as collecting and aggregating statistics for each assistant. The effectiveness of an endpoint depends on the clarity of its interface, input parameter validation, and proper handling of returned data.
+	
+	In this case, a dedicated endpoint was built to return aggregated statistics (chats and prospects) per assistant, with options to filter by time range and aggregation type (day, month, year). Parameter validation via schema (\texttt{yup}), security via admin permission checks, and data aggregation via optimized MongoDB queries were all essential.
+	
+	Below is a simplified excerpt of the main logic:
+	
+\begin{lstlisting}[language=JavaScript, caption={Excerpt of the statistics aggregation logic}]
+export default async function handler(req, res) {
+	// Permission and parameter validation
+	// ...
+	// Query and data aggregation
+	const chats = await Chat.aggregateStats(chatQuery, interval);
+	const prospects = await Prospect.aggregateStats(prospectQuery, interval);
+	
+	// Response formatting for charts
+	return res.json({
+		bar: /* data for bar chart */,
+		calendar: /* data for calendar chart */
+	});
+}
+	\end{lstlisting}
+	
+	The approach followed ensures robustness, security, and flexibility, allowing the frontend to always display up-to-date and accurate data.	
+
+	\chapter{Appendix C}
+	
+	\section{Visual Examples of the Invoices and Organizations Scene}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{listaorganizzazione.png}
+		\caption{“Organizations” page in the Admin panel: list of test organizations created (used to access the invoices scene).}
+		\label{fig:admin-organizations}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{widgetfattura.png}
+		\caption{Organization detail page: quick-access button to the “View invoices” (“Visualizza fatture”) section from the organization panel.}
+		\label{fig:organization-details}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{fatturalista.png}
+		\caption{AdminInvoicesScene: interface for uploading new invoices (entering Payment ID and selecting PDF) and list of already uploaded invoices with an “Open PDF” (“Apri PDF”) button.}
+		\label{fig:admin-invoices-scene}
+	\end{figure}
+	
+	\section{Operational Flow of PDF Invoice Management}
+	
+	Below is a simplified explanation of how Admin-side PDF invoice management works.
+	
+	\begin{itemize}
+		\item \textbf{PDF Upload:}  
+		The admin enters the \texttt{paymentId} and selects the PDF file.  
+		The UI sends a request to the backend via:
+\begin{lstlisting}[language=bash]
+	POST /api/admin/organizations/:organizationId/invoices
+		\end{lstlisting}
+		The server creates a preliminary record and returns a \textit{signed upload URL} (a temporary link to upload the file to S3).  
+		Using this link, the client performs a PUT request to S3 to store the PDF.
+		
+		\item \textbf{Checks and Validation:}  
+		Before generating the upload link, the backend verifies:
+		\begin{itemize}
+			\item data validity (for example, that the file is actually a PDF and that \texttt{paymentId} is present);
+			\item the user's role, which must be admin;
+		\end{itemize}
+		
+		\item \textbf{File and Metadata Storage:}  
+		\begin{itemize}
+			\item The PDF is stored on \textbf{AWS S3}.
+			\item Metadata (id, path, date, paymentId) is stored in \textbf{MongoDB}, in the organization document under the \texttt{subscriptions.\$.invoices} field.
+		\end{itemize}
+		
+		\item \textbf{Viewing and Opening PDFs:}  
+		The admin UI calls:
+		\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices
+GET /api/admin/organizations/:organizationId/invoices/:invoiceId/url
+		\end{lstlisting}
+		\begin{itemize}
+			\item The first API returns the sorted list of uploaded invoices.
+			\item The second generates a temporary link to open the PDF in a new tab.
+		\end{itemize}
+		
+		\item \textbf{Security and Access Restrictions:}
+		\begin{itemize}
+			\item All APIs are accessible only to admins.
+			\item Temporary PDF links have a limited lifetime.
+			\item The server always verifies that the requested invoice actually belongs to the specified organization.
+		\end{itemize}
+	\end{itemize}
+	
+	In summary: the backend handles checks and data, S3 stores the files, and the interface allows the admin to easily upload and inspect invoices in a secure and orderly manner.
+	
+	
+	% Bibliography
+\begin{thebibliography}{99}
+	
+	\bibitem{js_ts}
+	Slides: Introduction to JavaScript and TypeScript.\\
+	\href{https://docs.google.com/presentation/d/1GdWtnTXBZurmDtBCj8OIYxnBs0JQKdddUtVCNT99ww/edit?usp=sharing}{link}
+	
+	\bibitem{react}
+	Slides: Introduction to React.js.\\
+	\href{https://docs.google.com/presentation/d/1foY6sWeCDbQmmcg0U3g_uSfcB5thC879OXuc9vecxhA/edit?usp=sharing}{link}
+	
+	\bibitem{node_rest}
+	Slides: Node.js and REST API.\\
+	\href{https://docs.google.com/presentation/d/19a2yF37o0OQ94QMIQ8Lc4HEQzXFaxMgCGfDrvrPvJhA/edit#slide=id.p}{link}
+	
+	\bibitem{next_genyg}
+	Course: Fullstack Web Development with NextJS.\\
+	\href{https://academy.getapper.com/p/fullstack-web-development-with-nextjs-github-circleci-sentry-and-aws-amplify?coupon_code=LUCKYBOY&product_id=4966974}{link}
+	
+	\bibitem{git}
+	Slides: Introduction to Git.\\
+	\href{https://docs.google.com/presentation/d/1a6KdrzGwnMGbgCqy302i2_xlKIuyeovWsRJFBmgVsbY/edit?usp=sharing}{link}
+	\bibitem{github}
+	Video tutorial: Project Management on GitHub.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F0569LLQJCX/github_projects_tutorial.mp4?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+	\bibitem{storypoints}
+	Guide: Story Points System.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F08RFFQMQKG/guida_agli_story_points.pdf?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+	\bibitem{saleassistant}
+	Video tutorial: Introduction to SaleAssistant AI.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F06T3DXL0TY/saleassistant_intro_tutorial.mp4?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+\end{thebibliography}
+	
+\end{document}
