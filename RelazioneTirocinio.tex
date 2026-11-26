@@ -1,0 +1,797 @@
+\documentclass[a4paper,12pt]{report}
+
+\usepackage[italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{
+	left=3cm,
+	right=3cm,
+	top=3cm,
+	bottom=3cm
+}
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\huge\bfseries}{\thechapter}{2em}{}
+\titleformat{\section}[hang]{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[hang]{\normalsize\itshape}{\thesubsubsection}{1em}{}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\lstdefinelanguage{JavaScript}{
+	keywords={break,case,catch,continue,debugger,default,delete,do,else,false,
+		finally,for,function,if,in,instanceof,new,null,return,switch,this,
+		throw,true,try,typeof,var,let,const,while,with},
+	keywordstyle=\color{blue}\bfseries,
+	ndkeywords={class,export,boolean,throw,implements,import,this},
+	ndkeywordstyle=\color{magenta}\bfseries,
+	identifierstyle=\color{black},
+	sensitive=false,
+	comment=[l]{//},
+	morecomment=[s]{/*}{*/},
+	commentstyle=\color{gray}\ttfamily,
+	stringstyle=\color{red}\ttfamily,
+	morestring=[b]',
+	morestring=[b]",
+	morestring=[b]`,
+}
+\lstset{
+	basicstyle=\ttfamily\footnotesize, % Font più piccolo
+	breaklines=true,                   % Va a capo se la riga è lunga
+	columns=fullflexible
+}
+
+\begin{document}
+	% Frontespizio
+	\thispagestyle{empty}
+	\vspace*{2cm}
+	\begin{center}
+		\includegraphics[width=10cm]{logo.jpg}\\[1cm]
+		{\LARGE\textbf{Relazione di tirocinio curricolare}}\\[1.5cm]
+		{\large \textbf{Studente:} Rocco Caliandro}\\[0.3cm]
+		{\large \textbf{Matricola:} 311428}\\[0.3cm]
+		{\large \textbf{Corso di Laurea:} Ingegneria Informatica}\\[0.3cm]
+		{\large \textbf{Tutor Accademico:} Edgar Ernesto Sanchez}\\[0.3cm]
+		{\large \textbf{Tutor Aziendale:} Antonio Giordano}\\[1.5cm]
+		{\large \textbf{Anno Accademico:} 2024/2025}\\[1cm]
+		{\large Politecnico di Torino}
+	\end{center}
+	\vfill
+	\newpage
+	
+	\chapter*{Sommario}
+	\addcontentsline{toc}{chapter}{Sommario}
+	Il presente elaborato descrive l'attività di tirocinio curricolare svolto presso l'azienda \textbf{Fragments S.r.l.} (\textbf{Getapper}) nell'ambito del corso di laurea in \textbf{Ingegneria Informatica} presso il Politecnico di Torino. Lo stage, dalla durata di \textbf{300 ore} (12 CFU), è stato svolto quasi interamente in modalità remota nel periodo che va dal \textbf{9 giugno 2025 al 27 agosto 2025}. L'obiettivo principale è stato l'acquisizione e il consolidamento di competenze nello sviluppo di applicazioni web \textit{full-stack}, mediante l'impiego delle tecnologie \textbf{JavaScript/TypeScript}, \textbf{React.js}, \textbf{Node.js} e \textbf{NextJS}.
+	La metodologia di svolgimento ha previsto una prima fase formativa, durante la quale il tirocinante ha studiato il materiale didattico fornito dall'azienda per un periodo pari circa al 25\% del monte ore complessivo. La seconda fase, di carattere più pratico, è stata dedicata allo sviluppo di applicativi web.
+	Le attività si sono svolte generalmente in un contesto di lavoro collaborativo, attraverso varie modalità di comunicazione. Tra le piattaforme utilizzate risultano: \textbf{Git} e \textbf{GitHub}, per la gestione del codice, la piattaforma \textbf{BMT}, per la pianificazione e registrazione del calendario presenze e infine \textbf{Slack} per la comunicazione sincrona e asincrona con il team.
+	I principali risultati ottenuti comprendono la realizzazione di molteplici moduli front-end e back-end, in aggiunta alla partecipazione ad un team di sviluppo e l'applicazione dei principi di progettazione software, quali organizzazione del lavoro per task, metodologie agili e cura della qualità del codice.
+	In conclusione, il tirocinio ha consentito di consolidare conoscenze teoriche apprese durante il percorso universitario, quindi di applicarle in un contesto lavorativo reale, e di apprendere dunque nuove basi e metodi. Inoltre, questa opportunità ha favorito la crescita personale e professionale, rappresentando sicuramente una base solida per nuove opportunità personali e lavorative.
+	
+	\tableofcontents
+	\listoffigures
+	
+	\chapter{Introduzione}
+	% Capitolo
+	\section{Presentazione dell'azienda}
+	Il tirocinio è stato svolto presso l'azienda \textbf{Fragments S.r.l.}, che opera commercialmente con il marchio \textbf{Getapper}, realtà specializzata nello sviluppo di applicazioni web e mobile. L'organizzazione interna è articolata in quattro dipartimenti principali:
+	\begin{itemize}[label=\(\triangleright\), left=0pt, labelsep=0.5em]
+		\item \textbf{Academy}, dedicato alla formazione tecnica di studenti e professionisti;
+		\item \textbf{Lab}, focalizzato su attività di ricerca e sviluppo di soluzioni innovative;
+		\item \textbf{Core}, impegnato nello sviluppo di progetti web chiavi in mano per i clienti;
+		\item \textbf{Consulting}, che offre servizi di consulenza e body rental per aziende e intermediari.
+	\end{itemize}
+	
+	La fase iniziale ha coinvolto il tirocinante nel dipartimento \textbf{Academy}, che propone un ampio programma di formazione rivolto a giovani sviluppatori e sviluppatrici. Tale percorso mette a disposizione materiale didattico in vari formati e un canale di comunicazioni \textbf{Slack} per iniziare a interagire e chiarire eventuali dubbi.
+	Il percorso formativo ha previsto dunque lo studio dei seguenti argomenti:
+	\begin{itemize}[label=\(\triangleright\), left=0pt, labelsep=0.5em]
+		\item \textbf{JavaScript} e \textbf{TypeScript} (\textasciitilde13 ore)
+		
+		\item \textbf{React.js} (\textasciitilde15 ore)
+		
+		\item \textbf{Node.js} - \textit{REST API} (\textasciitilde5 ore)
+		
+		\item \textbf{NextJS} - GeNYG (\textasciitilde40 ore)
+		
+		\item \textbf{Git} (\textasciitilde2 ore)
+		
+		\item \textbf{GitHub} e gestione progetti su GitHub
+		
+		\item Guida sul sistema a Story Points
+		
+		\item Introduzione a \textbf{SaleAssistant AI} (progetto di lavoro dello stage)
+	\end{itemize}
+	Per lo studio e l'approfondimento di questi argomenti sono stati utilizzati materiali didattici e presentazioni aziendali, i cui riferimenti sono riportati in bibliografia (\cite{js_ts}, \cite{react}, \cite{node_rest}, \cite{next_genyg}, \cite{git}, \cite{github}, \cite{storypoints}, \cite{saleassistant}).
+	
+	Conclusa la fase formativa, l'attività è proseguita nel dipartimento \textbf{Lab}, dedicato alla ricerca e allo sviluppo. Questo passaggio ha rappresentato un'importante occasione di crescita, poiché ha consentito di applicare concretamente le competenze acquisite nella prima fase. In tale contesto, l'attività si è concentrata sull'integrazione di strumenti innovativi nel campo dell'intelligenza artificiale, come le API \textbf{OpenAI}, che costituiscono la base di modelli di linguaggio come \textbf{ChatGPT}. Tali tecnologie sono state impiegate all'interno del nuovo progetto pilota di Getapper: \textbf{Sale Assistant}.
+	
+	\section{Presentazione del progetto: SaleAssistant}
+	
+	La visione di questo progetto nasce dall'esigenza di sfruttare le più recenti tecnologie dell'intelligenza artificiale nel contesto del business. \textbf{Sale Assistant} è un assistente commerciale virtuale sempre attivo: dialoga con i clienti, risponde alle domande, raccoglie dati e li converte in opportunità concrete.
+	Si tratta di un vero e proprio venditore digitale, disponibile 24/7, in oltre 80 lingue tramite il supporto multilingua. La soluzione è interamente personalizzabile e invia in tempo reale i lead qualificati direttamente nella casella di posta del cliente.
+	
+	Il prodotto è progettato per il mercato \textbf{B2B}, con un target di clientela costituito principalmente da aziende e liberi professionisti. La soluzione offerta in modalità \textit{SaaS} (Software as a Service) comprende sito web e piattaforma fruibili tramite abbonamento. L'obiettivo principale è consentire ai clienti di creare assistenti virtuali dedicati e specializzati per i propri processi di vendita. Gli assistenti non sono generici, ma pensati per soddisfare bisogni specifici delle aziende, in particolare nella \textbf{lead generation}, cioè la generazione di nuovi potenziali clienti.
+	L'assistente, in breve:
+	\begin{itemize}
+		\item Risponde a FAQ (ad esempio: orari, costi e servizi);
+		\item Raccoglie contatti (nome, email, telefono, indirizzo);
+		\item Stimola l'azione con offerte e incentivi mirati;
+		\item Invia lead in tempo reale alla casella mail del cliente;
+		\item Si integra con applicazioni esterne come siti web, social network, WhatsApp e Google Maps.
+	\end{itemize}
+	
+	\subsection{Tecnologia e architettura applicativa}
+	
+	Il progetto è stato sviluppato principalmente con \textbf{Next.js} e si articola in tre principali Single Page Application (SPA):
+	
+	\begin{itemize}
+		\item \textbf{Admin}: portale amministrativo per la gestione di clienti, organizzazioni, assistenti virtuali e degli abbonamenti;
+		\item \textbf{App}: dashboard utente, utilizzata dai clienti per configurare assistenti e consultare statistiche;
+		\item \textbf{ChatBot}: SPA dedicata alla gestione dello store Redux, utilizzato anche da pagine statiche di Next.js.
+	\end{itemize}
+	
+	\subsection{Demo e funzionamento}
+	Sono disponibili demo interattive che permettono di sperimentare direttamente le funzionalità di \textbf{Sale Assistant}. 
+	
+	Un esempio concreto è rappresentato dall'assistente virtuale di un ipotetico studio dentistico, \textit{"Sorriso Brillante"}.
+	La demo, già integrata nella landing page e accessibile al 
+	\href{https://www.saleassistant.ai/assistant/studio-dentistico-sorriso-brillante}{link}, 
+	offre una simulazione realistica dell'interazione tra un potenziale cliente e il chatbot.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{image.png}
+		\caption{Esempio di landing page con chatbot integrato per la demo “Sorriso Brillante”.}
+		\label{fig:sorriso-brillante}
+	\end{figure}
+	
+	La demo mette in evidenza alcuni elementi chiave:
+	\begin{itemize}
+		\item Un'interfaccia semplice e immediata, che invita l'utente ad avviare la conversazione;
+		\item La capacità del chatbot di fornire risposte in tempo reale a domande frequenti e richieste di contatto;
+		\item La prontezza dell'assistente nel raccogliere le informazioni essenziali del potenziale cliente (dati anagrafici e motivo del contatto) e nel proporre la fissazione di un appuntamento.
+	\end{itemize}
+	
+	\chapter{Attività e Task svolti}
+	\section{Task 1 - Miglioramento UI Home Page}
+	
+	\subsection{Descrizione Task}
+	L'obiettivo principale del primo task è stato quello di aggiornare e migliorare l'interfaccia utente (UI) della \textit{landing page} del sito \texttt{https://www.saleassistant.ai/}, al fine di renderla più moderna, coinvolgente e coerente con gli standard delle migliori SaaS del 2025.
+	L'attività si è articolata nei seguenti passaggi principali:
+	\begin{enumerate}
+		\item \textbf{Header e \textit{Hero Section}}
+		\begin{itemize}
+			\item Introduzione di uno sfondo con effetto parallasse sullo \textit{scroll};
+			\item Inserimento di uno screenshot rappresentativo della piattaforma e del widget chat;
+			\item Utilizzo di Call-to-Action (CTA) chiare: ``Provalo ora'' e ``Guarda la demo''.
+		\end{itemize}
+		
+		\item \textbf{Pricing Section}
+		\begin{itemize}
+			\item Realizzazione di tre card ben distinte per la presentazione dei piani tariffari;
+			\item Evidenziazione del piano consigliato tramite marcatura visiva;
+			\item Introduzione di animazioni al passaggio del mouse (\textit{hover}) e all'ingresso in \textit{viewport}, cioè nel momento in cui un elemento della pagina entra nell'area visibile dello schermo utente.
+		\end{itemize}
+		
+		\item \textbf{Feature Section}
+		\begin{itemize}
+			\item Presentazione delle funzionalità principali con layout a griglia responsiva;
+			\item Applicazione di effetti di movimento per aumentare il dinamismo della pagina.
+		\end{itemize}
+		
+		\item \textbf{FAQ Section}
+		\begin{itemize}
+			\item Implementazione della sezione domande frequenti (FAQ) con struttura a \textit{accordion};
+			\item Gestione di espansione e collasso delle risposte in modo fluido e accessibile.
+		\end{itemize}
+		
+		\item \textbf{Footer}
+		\begin{itemize}
+			\item Inserimento delle informazioni di base e dei collegamenti ai principali social network;
+			\item Uniformità del layout con il resto della pagina.
+		\end{itemize}
+	\end{enumerate}
+	
+	Nel complesso, gli interventi hanno reso la pagina più chiara, interattiva e coerente con le \textit{best practice} delle applicazioni SaaS moderne.
+	
+	\subsection{Tecnologie e librerie utilizzate}
+	
+	La landing page è stata sviluppata con \textbf{Next.js} e \textbf{Material-UI (MUI)}, integrando le seguenti librerie per ottimizzare l'esperienza utente:
+	
+	\begin{itemize}
+		\item \textbf{framer-motion}: per animazioni fluide in entrata, al passaggio del mouse e durante lo \textit{scroll};
+		\item \textbf{react-scroll-parallax}: per effetti parallasse semplici;
+		\item \textbf{@mui/icons-material}: per icone standard coerenti con il design system;
+		\item \textbf{react-intersection-observer}: per animazioni \textit{on scroll} e attivate all'ingresso in \textit{viewport};
+		\item \textbf{react-accordion}: per la gestione delle FAQ con apertura e chiusura dinamica.
+	\end{itemize}
+	
+	L'integrazione di queste librerie ha garantito un design moderno, responsivo e accessibile, migliorando significativamente l'esperienza dell'utente finale.
+
+	\subsection{Analisi dello stato iniziale}
+	
+	La versione iniziale della homepage presentava diversi limiti stilistici e funzionali, che sono stati affrontati nel processo di redesign. Tra le principali criticità riscontrate si segnalano:
+	
+	\begin{itemize}
+		\item Layout statico;
+		\item Gerarchia visiva poco definita;
+		\item Funzionalità esposte tramite semplici blocchi di testo arricchiti da emoji;
+		\item Assenza di animazioni e componenti interattive;
+		\item Mancanza di una sezione FAQ;
+		\item Scarso coinvolgimento dell'utente;
+		\item Uniformità grafica non ottimale tra le varie sezioni.
+	\end{itemize}
+	
+	Il processo di redesign ha permesso di introdurre una struttura più chiara e moderna, arricchita da componenti interattive ed elementi visivi accattivanti, rendendo la pagina decisamente più efficace e coinvolgente. Bisogna tuttavia essere consapevoli che il prodotto, per quanto valido, non può ancora considerarsi definitivo.
+	Le principali componenti aggiornate sono documentate nell'Appendice~\ref{app:ui-homepage}, che riporta le schermate finali e testimonia in modo diretto il risultato del lavoro svolto.
+	
+	\subsection{Linee generali e workflow Git}
+	
+	Il task è stato avviato tramite l'apertura di una issue dedicata (\#554) da parte del tutor aziendale. La repository di progetto è stata clonata localmente e successivamente è stato creato un branch specifico (\texttt{feature/improve-homepage-ui}) tramite il comando \texttt{git checkout} per lo sviluppo delle nuove funzionalità.
+	
+	Durante la fase di sviluppo sono stati effettuati commit frequenti e dal messaggio descrittivo, al fine di garantire la tracciabilità delle modifiche e facilitare la revisione del codice.
+	
+	Al termine dello sviluppo, è stata richiesta una revisione del codice al tutor aziendale (\texttt{antoniogiordano}) tramite la creazione di una pull request dedicata (\#560). Il feedback ricevuto ha comportato l'aggiornamento dei link ai social nel Footer. Dopo l'integrazione delle modifiche richieste, il branch è stato sottoposto a merge.
+
+	Questo workflow ha assicurato una gestione ordinata e collaborativa delle attività di sviluppo, favorendo chiarezza, tracciabilità e qualità del codice prodotto.
+	
+	\subsection*{Nota Tecnica sulla Componente \texttt{PlanCard}}
+	La componente \texttt{PlanCard} è stata estesa rispetto alla versione precedente per supportare futuri ampliamenti, introducendo:
+	\begin{itemize}
+		\item Props opzionali,\texttt{chats} e \texttt{contacts}, per mostrare limiti o metriche del piano;
+		\item Prop booleana \texttt{recommended} per gestire il badge "Consigliato";
+		\item Animazioni di entrata e hover tramite \texttt{framer-motion} (scala, fade, movimento verticale);
+		\item Uso del sistema di theming MUI e della funzione \texttt{alpha()} per ombre dinamiche;
+		\item Memoization (\texttt{React.memo}) per minimizzare re-render inutili.
+	\end{itemize}
+	Il refactoring ha reso dunque la sezione pricing più espressiva e pronta a future estensioni.
+	
+	\subsection{Task 1.1 - Implementazione mobile Home Page}
+	Dopo il primo merge della nuova versione desktop è emerso che la resa su dispositivi mobili non era ancora ottimizzata. In attesa di una nuova assegnazione è stata aperta una nuova issue (\#573) e creato un branch dedicato per completare l'adattamento responsive. L'intervento ha riguardato solo l'aspetto grafico e di layout, senza introdurre funzionalità aggiuntive. Sono stati dunque:
+	\begin{itemize}
+		\item Applicati i breakpoints MUI per tipografia, spaziature e dimensioni;
+		\item Riadattati alcuni layout (da orizzontali a verticali su schermi piccoli);
+		\item Ridimensionati pulsanti ed elementi grafici;
+		\item Riposizionato il badge ``Consigliato'' della \texttt{PlanCard} per evitare sovrapposizioni;
+		\item Sostituiti alcuni valori fissi con unità più fluide.
+	\end{itemize}
+	Il risultato è una versione mobile più leggibile e coerente con quella desktop, migliorando l'esperienza d'uso su smartphone e tablet.
+	
+	\newpage
+	\section{Task 2 - Aggiunta Grafici Statistici Assistenti (Admin)}
+	\subsection{Descrizione Task}
+	L'obiettivo principale del secondo task è stato implementare, per ogni assistente, le statistiche chat e prospect attraverso grafici riutilizzabili, con possibilità di selezionare un intervallo di date, all'interno di una scena dedicata della SPA admin. Nel dettaglio, ogni assistente dispone di una pagina con un grafico a barre (chat e prospect per giorno, mese o anno) e un grafico a calendario per la distribuzione temporale. Infine, i dati si aggiornano dinamicamente al variare dell'intervallo selezionato. L'accesso avviene tramite un pulsante con icona BarChart nella lista \texttt{AssistantsList}.
+	
+	\subsection{Tecnologie e librerie utilizzate}
+	Questa sezione è stata sviluppata con \textbf{Next.js} e \textbf{Material-UI (MUI)}, integrando:
+	
+	\begin{itemize}
+		\item \textbf{nivo.rocks/bar}: per il grafico a barre;
+		\item \textbf{nivo.rocks/calendar}: per il calendario;
+		\item \textbf{@mui/x-date-pickers}: per gestire il form date.
+	\end{itemize}
+	\subsection{Inizializzazione GeNYG}
+	
+	Per avviare il task relativo ai grafici statistici, è stato fondamentale utilizzare i comandi del generatore \textbf{GeNYG}, uno strumento sviluppato internamente da Getapper (basato su Yeoman), che consente di automatizzare la creazione di file, componenti, scene e API in progetti Next.js. Questo approccio ha garantito uno scaffolding rapido e ordinato del codice.
+	
+	Le principali operazioni svolte tramite GeNYG sono state:
+	
+	\begin{itemize}
+		\item \textbf{Creazione dei componenti grafici BarChart e CalendarChart} \\
+		Inizialmente, sono stati creati i file \texttt{index.tsx} e \texttt{index.hooks.tsx} per lavorare su una eventuale soluzione. Tuttavia, secondo le specifiche richieste, la struttura è stata modificata per utilizzare unicamente i file \texttt{BarChart.tsx} e \texttt{CalendarChart.tsx}. \\
+		Questi componenti accettano proprietà dinamiche (\texttt{data}, \texttt{colors}, \texttt{labels}, \texttt{onClick}, ecc.), favorendo la riusabilità anche in altri moduli o contesti (ad esempio, lato client).
+		\\[0.5em]
+		Comando utilizzato:
+		\begin{lstlisting}[language=bash]
+yo g-next:comp
+		\end{lstlisting}
+		Percorso:
+		\begin{itemize}
+			\item \texttt{/components/common/charts/BarChart.tsx}
+			\item \texttt{/components/common/charts/CalendarChart.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creazione della scena admin dedicata all'assistente} \\
+		È stata generata una scena specifica (\texttt{AdminAssistantChartsScene}) che permette la visualizzazione e il filtro delle statistiche per ciascun assistente. Questo è stato fatto tramite il comando:
+		\begin{lstlisting}[language=bash]
+yo g-next:scene
+		\end{lstlisting}
+			Percorso:
+		\begin{itemize}
+			\item \texttt{src/spas/admin/scenes/AdminAssistantChartsScene/index.tsx}
+			\item \texttt{src/spas/admin/scenes/ \linebreak AdminAssistantChartsScene/index.hooks.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creazione dell'AJAX call per ottenere le statistiche filtrate} \\
+		Per la comunicazione tra frontend e backend e il recupero dei dati filtrati, è stato creato un modulo AJAX dedicato. Il comando utilizzato è stato:
+		\begin{lstlisting}[language=bash]
+yo g-next:ajax
+		\end{lstlisting}
+		Percorso:
+		\begin{itemize}
+			\item \texttt{src/spas/admin/redux-store/extra-actions/apis/ \linebreak get-admin-assistants-stats-by-assistant-id/index.tsx}
+			\item \texttt{src/spas/admin/redux-store/extra-actions/apis/index.tsx}
+		\end{itemize}
+		
+		\item \textbf{Creazione dell'endpoint API backend per ottenere i dati} \\
+		Per completare il flusso, è stato generato l'endpoint backend che si occupa di aggregare i dati statistici richiesti. Anche questa operazione è stata effettuata tramite GeNYG:
+		\begin{lstlisting}[language=bash]
+yo g-next:api
+		\end{lstlisting}
+		Percorso:
+		\begin{itemize}[leftmargin=1.5em]
+			\item \texttt{src/pages/api/admin/assistants/[assistantId]/stats/index.ts}
+			\item \texttt{src/endpoints/get-admin-assistants-stats-by-assistant-id}
+		\end{itemize}
+	\end{itemize}
+	
+	Questo processo ha permesso di avere una base solida e modulare per la successiva implementazione dei grafici e della logica di filtro, riducendo i tempi di sviluppo e minimizzando gli errori dovuti alla creazione manuale dei file di struttura.
+	
+	\subsection{Componente Grafico a Barre}
+	
+	Nella \hyperref[fig:bar-chart]{Figura~\ref{fig:bar-chart}} è illustrata l'implementazione del grafico a barre, realizzato tramite la libreria \texttt{@nivo/bar}, già citata tra le tecnologie utilizzate. Questo componente mostra, per ogni assistente, il numero di \textbf{prospect} e \textbf{chat} aggregati per giorno, mese o anno, in base all'intervallo selezionato tramite \textit{date picker} (data di inizio e data di fine).
+	Sull'asse orizzontale sono rappresentati i periodi temporali scelti, mentre sull'asse verticale viene indicata la quantità di eventi registrati. Le barre richiamano i colori aziendali primari, nelle leggere tonalità di blu, per distinguere chiaramente tra prospect e chat.
+	Il componente è interattivo: al passaggio del mouse su una barra, viene mostrato un \textit{tooltip} dinamico che segue il cursore e dettaglia le informazioni relative alla data selezionata. Questa funzionalità rende più agevole l'analisi puntuale dei dati.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.95\textwidth]{barchart.png}}
+		\caption{Grafico a barre: andamento chat e prospect per assistente, filtro periodo.}
+		\label{fig:bar-chart}
+	\end{figure}
+	
+	\subsection{Componente Grafico a Calendario}
+	
+	Nella \hyperref[fig:calendar-chart]{Figura~\ref{fig:calendar-chart}} è mostrata l'implementazione del grafico a calendario, sviluppato tramite la libreria \texttt{@nivo/calendar}. Questo componente consente di analizzare, per ciascun assistente, la distribuzione giornaliera delle chat o dei prospect su un intero anno, offrendo una panoramica immediata dei giorni in cui si è registrata attività, del valore massimo raggiunto e del periodo di riferimento. Questi dati possono essere aggiornati dinamicamente attraverso un filtro intervallo e un menu a tendina che permette di selezionare la tipologia di dato da rappresentare (chat oppure prospect).
+	
+	La rappresentazione cromatica utilizza diverse tonalità di blu, in linea con il colore aziendale primario: l'intensità della colorazione delle celle varia in funzione della quantità di attività registrata, fornendo così una chiara indicazione visiva dei picchi e delle zone di maggiore interazione. Il design richiama il celebre calendario di GitHub, favorendo così una lettura rapida e intuitiva dei dati.
+	
+	Il componente è inoltre interattivo: al passaggio del mouse su una cella, viene visualizzato un \textit{tooltip} che segue il cursore e mostra il dettaglio relativo alla data selezionata, facilitando l'analisi puntuale e la consultazione dei dati.
+	Per ulteriori esempi visivi della UI e della scena dei grafici, consultare direttamente l'\hyperref[app:ui-homepage]{Appendice~\ref{app:ui-homepage}}.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.95\textwidth]{calendarchart.png}}
+		\caption{Grafico a calendario: distribuzione giornaliera di chat/prospect, riepilogo periodo e giorni attivi.}
+		\label{fig:calendar-chart}
+	\end{figure}
+	
+	\subsection{Linee generali e workflow Git}
+	Il task è stato avviato tramite l'apertura di una issue dedicata (\#561) da parte del tutor aziendale. La repository di progetto è stata clonata localmente e successivamente è stato creato un branch specifico (\texttt{feature/561-admin-assistants-charts}) tramite il comando \texttt{git checkout} per lo sviluppo delle nuove funzionalità.
+	Durante la fase di sviluppo sono stati effettuati commit frequenti e dal messaggio descrittivo, al fine di garantire la tracciabilità delle modifiche e facilitare la revisione del codice.
+	Al termine dello sviluppo, è stata richiesta una revisione del codice al tutor aziendale (\texttt{antoniogiordano}) tramite la creazione di una pull request dedicata (\#572).
+	
+	Questo workflow ha assicurato una gestione ordinata e collaborativa delle attività di sviluppo, favorendo chiarezza, tracciabilità e qualità del codice prodotto.
+	
+	\subsection{Considerazioni finali}
+
+	Il secondo task ha rappresentato un primo vero approccio di tipo \textit{full-stack}, caratterizzato da una corposa parte backend e da una parte frontend più semplice, già affrontata nel primo task. L'attività ha permesso di comprendere l'importanza delle interconnessioni tra i diversi moduli del backend, in particolare la gestione degli endpoint e l'integrazione di nuovi pacchetti nel \texttt{package.json}, elementi fondamentali per il corretto funzionamento dell'applicativo.
+	
+	Nel contesto del lavoro collaborativo, si è resa necessaria la revisione e il miglioramento di alcuni file chiave, tra cui:
+	
+	\begin{itemize}
+		\item \texttt{src/spas/admin/redux-store/slices/assistant/assistant.selectors.ts}
+		\item \texttt{src/models/server/Chat/index.ts}
+		\item \texttt{src/models/server/Prospect/index.ts}
+	\end{itemize}
+	
+	Questi interventi hanno contribuito a rafforzare l'efficacia dei test e la qualità complessiva del prodotto, dimostrando l'importanza di una costante attenzione alla manutenzione e all'evoluzione del codice.
+	
+	\subsection*{Nota Tecnica sulla Componente di TASK:PopulateTestData}
+	
+	Durante l'implementazione dei grafici statistici è stato necessario disporre di dati fittizi distribuiti su un periodo sufficientemente lungo, per garantire una corretta visualizzazione delle aggregazioni nei grafici. Per questo motivo è stata aggiornata la funzione \texttt{populate-test-data} (\texttt{src/tasks/populate-test-data/index.ts}) con le seguenti modifiche:
+	
+	\begin{itemize}
+		\item Generazione di chat e prospect con date di creazione casuali, distribuite su circa un anno, in modo da coprire diversi intervalli temporali (giorno, mese, anno).
+		\item Associazione dei dati generati ai diversi assistenti di test, simulando scenari realistici.
+		\item Inserimento di una base instruction di default laddove necessario, per permettere la corretta creazione degli assistenti mock.
+	\end{itemize}
+	
+	Questa procedura ha consentito di validare efficacemente la logica di aggregazione e la resa visiva dei componenti grafici sviluppati. In particolare, è stato possibile testare il comportamento dei filtri e delle selezioni di intervallo data, assicurando che i grafici rappresentassero i dati in modo corretto e completo.
+	
+	\newpage
+	\section{Task 3 - Gestione Fatture PDF per Abbondamenti (Admin)}	
+	\subsection{Descrizione Task}
+	L'obiettivo principale del terzo task è stato consentire, esclusivamente dal pannello \textbf{Admin}, il caricamento e la visualizzazione delle fatture PDF associate all'iscrizione e all'abbonamento di un'organizzazione.
+	Per ogni organizzazione con iscrizione attiva è possibile: caricare una o più fatture, visualizzare l'elenco delle fatture caricate e accedere ai PDF tramite link firmato (signed URL).
+	
+	\subsection{Tecnologie Utilizzate}
+	
+	Per la funzione di caricamento e visualizzazione delle fatture PDF lato Admin sono state introdotte alcune tecnologie e strumenti specifici, con l'obiettivo di garantire \textbf{sicurezza}, \textbf{semplicità d'uso} e \textbf{affidabilità} nell'accesso ai documenti.
+	
+	\begin{itemize}
+		\item \textbf{AWS S3}: utilizzato come storage cloud per i file PDF delle fatture. L'integrazione con S3 permette di salvare i documenti in modo sicuro e gestire l'accesso tramite link temporanei.
+		\item \textbf{MongoDB}: utilizzato per la persistenza dei dati relativi alle fatture, come identificativi, payment ID e percorso del file.
+		\item \textbf{Yup}: adottato per la validazione degli input lato API, in particolare per assicurare che vengano accettati solo file PDF e dati corretti.
+		\item \textbf{UUID}: impiegato per la generazione di identificativi unici dei documenti, evitando conflitti o sovrapposizioni.
+		\item \textbf{Moment.js e Moment-timezone}: utilizzati per la formattazione delle date di caricamento e visualizzazione delle fatture.
+	\end{itemize}
+	
+	Grazie a queste tecnologie, è stato possibile implementare un flusso sicuro e semplice: l'admin può caricare la fattura PDF tramite link temporaneo, i dettagli vengono salvati su MongoDB e il file può essere aperto in modo protetto tramite signed URL. Il sistema è stato progettato per essere facilmente estendibile e conforme agli standard di sicurezza richiesti nella gestione di documenti sensibili.
+	
+	\subsection{Inizializzazione GeNYG}
+	
+	Per avviare il Task 3 relativo alla gestione delle fatture PDF per le subscription, è stato fondamentale l'utilizzo del generatore \textbf{GeNYG}, uno strumento interno che permette di automatizzare la creazione di file, endpoint e scene in progetti Next.js. Questo approccio ha garantito uno scaffolding ordinato del codice e una maggiore coerenza tra le parti frontend e backend.
+	
+	Le principali operazioni svolte tramite GeNYG sono state:
+	
+	\begin{itemize}
+		\item \textbf{Creazione della scena AdminInvoicesScene} \\
+		È stata generata una scena specifica all'interno del pannello admin, accessibile dal percorso \texttt{/admin/organization/[organizationId]/invoices}, che consente di caricare nuove fatture PDF e visualizzare l'elenco di quelle già presenti. La struttura del componente è stata predisposta tramite i comandi GeNYG, garantendo una suddivisione modulare tra logica, interfaccia e hooks dedicati.
+		
+		\item \textbf{Creazione degli endpoint API REST} \\
+		Mediante GeNYG sono stati generati i seguenti endpoint:
+		\begin{itemize}
+			\item 
+			\begin{lstlisting}[language=bash]
+POST /api/admin/organizations/:organizationId/invoices
+			\end{lstlisting}
+			Upload della fattura PDF; il file viene salvato su AWS S3, mentre i metadati (UUID, paymentId, filePath, created) sono memorizzati su MongoDB nella subscription attiva dell'organizzazione.
+			
+			\item 
+			\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices
+			\end{lstlisting}
+			Recupero della lista delle fatture caricate, con ordinamento per data.
+			
+			\item
+			\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices/:invoiceId/url
+			\end{lstlisting}
+			Generazione di signed URL per il download sicuro del PDF tramite AWS S3.
+		\end{itemize}
+		I file relativi agli handler, alle interfacce e alle validazioni sono stati prodotti e organizzati coerentemente con la struttura del progetto.
+		
+		\item \textbf{Integrazione con Redux e azioni asincrone}\\
+		Sono stati generati gli action creator e le chiamate AJAX dedicate, per gestire il flusso di caricamento, visualizzazione e apertura delle fatture PDF dalla scena admin.
+		
+		\item \textbf{Configurazione AWS S3 e modulo S3InvoiceManager}\\
+		Configurati i parametri AWS (bucket, credenziali, regione) e creato il modulo \texttt{S3InvoiceManager}, responsabile della generazione dei signed URL per l'upload e la visualizzazione sicura dei PDF.
+		
+		\item \textbf{Definizione delle validazioni}\\
+		Implementate regole di validazione tramite \texttt{yup} (ad esempio controllo che il file sia effettivamente un PDF) e le relative interfacce per garantire robustezza ai dati scambiati tra frontend e backend.
+		
+		\item \textbf{Implementazione funzioni di test e popolamento dati}\\
+		Aggiunti script specifici (\texttt{create-test-subscription}, \texttt{populate-test-data}) per testare la funzionalità di caricamento e visualizzazione fatture su organizzazioni di prova.
+		
+		\item \textbf{Definizione dei modelli e interfacce Invoice}\\
+		Sono stati creati i modelli \texttt{Invoice} (backend), \texttt{InvoiceFe} (frontend) e \texttt{InvoiceCommon} (condiviso), ciascuno con la tipizzazione dei campi principali (\texttt{\_id}, \texttt{organizationId}, \texttt{subscriptionId}, \texttt{paymentId}, \texttt{filePath}, \texttt{created}) e le relative interfacce per la comunicazione tra API e UI.
+	\end{itemize}
+
+	Questa metodologia ha consentito di ottenere una base solida, scalabile e facilmente manutenibile, riducendo i tempi di sviluppo e minimizzando gli errori legati alla creazione manuale dei file.
+		
+	
+	\subsection{Linee generali e workflow Git}
+	Il task è stato avviato tramite l'apertura di una issue dedicata (\#576) da parte del tutor aziendale. La repository di progetto è stata clonata localmente e successivamente è stato creato un branch specifico (\texttt{feature/576-gestione-fatture-PDF/admin}) tramite il comando \texttt{git checkout} per lo sviluppo delle nuove funzionalità.
+	Durante la fase di sviluppo sono stati effettuati commit frequenti e dal messaggio descrittivo, al fine di garantire la tracciabilità delle modifiche e facilitare la revisione del codice.
+	Al termine dello sviluppo, è stata richiesta una revisione del codice al tutor aziendale (\texttt{antoniogiordano}) tramite la creazione di una pull request dedicata (\#580).
+	Questo workflow ha assicurato una gestione ordinata e collaborativa delle attività di sviluppo, favorendo chiarezza, tracciabilità e qualità del codice prodotto.
+	
+	\chapter{Conclusioni}
+	
+	Il tirocinio ha rappresentato un'importante occasione di crescita professionale e personale. Ho scelto di inserire il tirocinio nel carico didattico con l'obiettivo  di imparare nuovi argomenti e colmare alcune lacune di carattere pratico. Questa scelta, tuttavia, non è stata priva di difficoltà: la prima vera sfida è stata proprio quella di trovare un tirocinio curricolare adatto, processo che mi ha richiesto molto tempo e impegno nella ricerca e nella selezione delle opportunità disponibili.
+	Nonostante le difficoltà iniziali, il percorso svolto si è rivelato molto interessante, permettendomi di applicare concretamente le conoscenze teoriche acquisite durante gli studi e di consolidare competenze nello sviluppo web \textit{full-stack}. Lavorando sui tre task principali ho avuto modo di approfondire diversi ambiti del processo di sviluppo:
+	\begin{itemize}
+		\item \textbf{Task 1}: ho sviluppato e migliorato componenti di interfaccia, occupandomi di design responsive e usabilità. Questo task ha rappresentato un approccio totalmente frontend, dove la richiesta era focalizzata sugli aspetti grafici e sull'esperienza utente.
+		\item \textbf{Task 2}: ho realizzato componenti riutilizzabili e integrato le aggregazioni lato backend per fornire dati ai grafici. Qui sono emerse le prime difficoltà nell'intrecciare e gestire la comunicazione tra diversi componenti, API endpoints, modelli e database, ovvero il nucleo della logica backend. Ho imparato molto anche attraverso gli errori e le correzioni.
+		\item \textbf{Task 3}: ho implementato un flusso completo per l'upload e la visualizzazione sicura di PDF, occupandomi della gestione dei metadati, dei signed URL su AWS S3 e della persistenza su MongoDB. Questo task mi ha permesso di sperimentare con un approccio pienamente full-stack, lavorando sia su frontend che su backend, acquisendo maggiore confidenza e sicurezza.
+	\end{itemize}
+	Considero questa esperienza una sfida stimolante e formativa, che mi ha permesso di imparare soprattutto attraverso la pratica diretta, adottando concretamente il principio del \textit{learning-by-doing}. Questo mi ha aiutato a padroneggiare competenze di programmazione che, con la pratica e l'esperienza, diventano quasi automatiche.
+	In conclusione, penso che questo tirocinio abbia realmente aperto molte possibilità per il mio futuro lavorativo e per eventuali nuove collaborazioni.
+	
+	\appendix
+	\chapter{Appendice A}
+	\label{app:ui-homepage}
+	
+	\section{Componenti principali della landing page}
+	
+	Di seguito sono riportate le schermate delle principali componenti della landing page, come risultano al termine dell'attività di redesign e sviluppo.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{new_homepage.png}}
+		\caption{Hero / Landing page aggiornata: CTA evidenti, layout moderno, elementi grafici di sfondo.}
+		\label{fig:homepage-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{newpricelegends.png}}
+		\caption{Pricing Section: card con badge “Consigliato”, metriche, animazioni e call-to-action.}
+		\label{fig:pricing-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{layout.png}}
+		\caption{Feature Section: griglia iconografica responsiva e animazioni.}
+		\label{fig:features-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{faq.png}}
+		\caption{Sezione FAQ: struttura a accordion per domande frequenti.}
+		\label{fig:faq-final}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.75\textwidth]{new_footer.png}}
+		\caption{Footer: link social, riferimenti legali e layout uniforme.}
+		\label{fig:footer-final}
+	\end{figure}
+	
+	\section{Esempio di codice: PlanCard col badge "Consigliato"}
+	
+	Il seguente snippet mostra come viene gestito il badge “Consigliato” nella versione aggiornata della \texttt{PlanCard}.  
+	Nella versione desktop il badge appare sopra la card, mentre nella versione mobile viene visualizzato all'interno della card stessa.  
+	Questo comportamento è gestito tramite la variabile \texttt{isMobile}, ottenuta con \texttt{useMediaQuery} di Material-UI.
+	
+\begin{lstlisting}[language=JavaScript, caption={Gestione responsive del badge "Consigliato" in PlanCard}]
+{recommended && !isMobile && (
+	<Typography
+	variant="caption"
+	sx={{
+			position: "absolute",
+			top: -12,
+			left: "50%",
+			transform: "translateX(-50%)",
+			background: "#1f3340",
+			color: "#ffffff",
+			px: 2,
+			py: 0.5,
+			borderRadius: 2,
+			fontWeight: "bold",
+			fontSize: 15,
+			zIndex: 2,
+			pointerEvents: "none",
+	}}
+	>
+	Consigliato
+	</Typography>
+	)}
+...
+<Stack spacing={2} alignItems="center" sx={{ pt: recommended && isMobile ? 0 : 2 }}>
+{recommended && isMobile && (
+	<Typography
+	variant="caption"
+	sx={{
+			background: "#1f3340",
+			color: "#ffffff",
+			px: 2,
+			py: 0.5,
+			borderRadius: 2,
+			fontWeight: "bold",
+			fontSize: 15,
+	}}
+	>
+	Consigliato
+	</Typography>
+	)}
+{/* altri elementi */}
+</Stack>
+	\end{lstlisting}
+
+	\chapter{Appendice B}
+	
+	\section{Esempi di visualizzazione della scena assistenti e statistiche}
+	
+	Di seguito sono riportate alcune schermate esemplificative relative all'interfaccia statistica lato amministratore, utili a mostrare la gestione e l'accesso alle funzionalità principali.
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.33\textwidth]{pannelloamministrativoadmin.png}}
+		\caption{Pannello amministrativo strumenti admin}
+	\end{figure}
+		
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{assistantlist.png}}
+		\caption{Box riepilogativo delle statistiche generali per assistente: chat totali, prospect totali}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{aggiuntabutton.png}}
+		\caption{Pulsante aggiuntivo “Visualizza Statistiche” nella lista assistenti, che consente l'accesso diretto ai grafici statistici.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{menuassistant.png}}
+		\caption{Menu di controllo dell'assistente: accesso alle funzioni di modifica, visualizzazione statistiche e selezione intervallo temporale.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\fbox{\includegraphics[width=0.9\textwidth]{generalstat.png}}
+		\caption{Box delle statistiche generali: chat totali, prospect totali, media chat/prospect e periodi attivi.}
+	\end{figure}
+	
+	
+	\section{Correzione del selettore Redux \texttt{getAssistantsList}}
+	
+	Nel corso dello sviluppo delle statistiche assistenti è emersa una criticità nel selettore \texttt{getAssistantsList}, originariamente implementato da un collega. La versione precedente, riportata di seguito, si limitava a restituire la lista degli assistenti così come presente nello stato Redux, senza garantire alcuna validazione o tipizzazione robusta, esponendo il codice al rischio di valori nulli o non definiti:
+	
+	\begin{lstlisting}[language=JavaScript, caption={Selettore originario (versione non robusta)}]
+import { RootState } from "@/spas/admin/redux-store";
+import { createSelector } from "@reduxjs/toolkit";
+import { AssistantFe } from "@/models/client/AssistantFe";
+import { stat } from "node:fs";
+
+export const getAssistantsList = createSelector(
+(state: RootState) => state?.assistant?.list ?? [],
+);
+	\end{lstlisting}
+	
+	A seguito di una revisione, è stato introdotto un nuovo selettore, più articolato, che incorpora un triplice controllo:
+	
+	\begin{itemize}
+		\item Mappatura esplicita degli elementi della lista come istanze di \texttt{AssistantFe}, assicurando la corretta tipizzazione lato frontend.
+		\item Filtro degli assistenti tramite validazione sull'identificativo \texttt{\_id}, accettando solo quelli che corrispondono a una stringa di 24 caratteri (formato tipico degli ObjectId MongoDB).
+		\item Prevenzione di ritorni di valori nulli o non definiti, evitando errori runtime e rendendo la UI più stabile.
+	\end{itemize}
+	
+	\begin{lstlisting}[language=JavaScript, caption={Selettore corretto e robusto}]
+export const getAssistantsList = createSelector(
+(state: RootState) => state?.assistant?.list ?? [],
+(assistants) =>
+assistants
+.filter(
+(assistant) =>
+typeof assistant._id === "string" && assistant._id.length === 24,
+)
+.map((assistant) => new AssistantFe(assistant)),
+);
+	\end{lstlisting}
+	
+	Questa modifica ha permesso di superare i limiti della versione precedente, garantendo maggiore robustezza e affidabilità nella gestione dei dati. Il selettore aggiornato ha infatti evitato il ritorno di valori nulli e ha permesso una corretta visualizzazione delle informazioni nei componenti grafici e nelle scene dedicate alle statistiche degli assistenti.
+	
+	\textit{Nota:} Un approccio di questo tipo si è rivelato particolarmente utile in contesti di lavoro collaborativo, dove la qualità e la validazione del codice assumono un ruolo centrale per la stabilità dell'applicativo.
+ 
+	\section*{Implementazione endpoint API: statistiche per assistente}
+	
+	Gli endpoint API rappresentano il punto di contatto tra frontend e backend, consentendo la comunicazione e lo scambio di dati in modo sicuro e strutturato. In particolare, un endpoint RESTful permette di esporre funzionalità specifiche dell'applicativo, come la raccolta e l'aggregazione di statistiche per ciascun assistente. L'efficacia di un endpoint dipende dalla chiarezza della sua interfaccia, dalla validazione dei parametri di input e dalla corretta gestione dei dati restituiti.
+	
+	Nel caso in esame, è stato realizzato un endpoint dedicato alla restituzione di statistiche aggregate (chat e prospect) per assistente, con possibilità di filtrare per intervallo temporale e tipologia di aggregazione (giorno, mese, anno). Fondamentali sono stati la validazione dei parametri tramite schema (\texttt{yup}), la sicurezza tramite controllo dei permessi admin e l'aggregazione dei dati tramite query ottimizzate su MongoDB.
+	
+	Di seguito si riporta un estratto semplificato della logica principale:
+	
+\begin{lstlisting}[language=JavaScript, caption={Estratto logica aggregazione statistiche}]
+export default async function handler(req, res) {
+	// Validazione permessi e parametri
+	// ...
+	// Query e aggregazione dati
+	const chats = await Chat.aggregateStats(chatQuery, interval);
+	const prospects = await Prospect.aggregateStats(prospectQuery, interval);
+	
+	// Formattazione risposta per grafici
+	return res.json({
+		bar: /* dati per grafico a barre */,
+		calendar: /* dati per grafico a calendario */
+	});
+}
+	\end{lstlisting}
+	
+	L'approccio seguito garantisce robustezza, sicurezza e flessibilità, permettendo al frontend di visualizzare dati sempre aggiornati e corretti.	
+
+	\chapter{Appendice C}
+	
+	\section{Esempi di visualizzazione della scena fatture e organizzazioni}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{listaorganizzazione.png}
+		\caption{Pagina "Organizzazioni" del pannello Admin: elenco delle organizzazioni di test create (utilizzata per accedere alla scena delle fatture).}
+		\label{fig:admin-organizations}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{widgetfattura.png}
+		\caption{Pagina dettaglio organizzazione: pulsante di accesso rapido alla sezione "Visualizza fatture" dal pannello dell'organizzazione.}
+		\label{fig:organization-details}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{fatturalista.png}
+		\caption{AdminInvoicesScene: interfaccia per il caricamento di nuove fatture (inserimento Payment ID e selezione PDF) e lista delle fatture già caricate con pulsante "Apri PDF".}
+		\label{fig:admin-invoices-scene}
+	\end{figure}
+	
+	\section{Flusso operativo della gestione Fatture PDF}
+	
+	Di seguito una spiegazione semplificata del funzionamento della gestione delle fatture PDF dal lato Admin.
+	
+	\begin{itemize}
+		\item \textbf{Caricamento PDF:}  
+		L’admin inserisce il \texttt{paymentId} e seleziona il file PDF.  
+		La UI invia una richiesta al backend tramite:
+\begin{lstlisting}[language=bash]
+	POST /api/admin/organizations/:organizationId/invoices
+		\end{lstlisting}
+		Il server crea un record preliminare e restituisce un \textit{signed upload URL} (link temporaneo per caricare il file su S3).  
+		Tramite questo link, il client esegue una richiesta PUT verso S3 per salvare il PDF.
+		
+		\item \textbf{Controlli e validazione:}  
+		Prima di generare il link di upload, il backend verifica:
+		\begin{itemize}
+			\item la validità dei dati (ad esempio che il file sia effettivamente un PDF, che il \texttt{paymentId} sia presente);
+			\item il ruolo dell’utente, che deve essere admin;
+		\end{itemize}
+		
+		\item \textbf{Salvataggio file e metadati:}  
+		\begin{itemize}
+			\item Il PDF viene salvato su \textbf{AWS S3}.
+			\item I metadati (id, percorso, data, paymentId) vengono salvati in \textbf{MongoDB}, nel documento dell’organizzazione, campo \texttt{subscriptions.\$.invoices}.
+		\end{itemize}
+		
+		\item \textbf{Visualizzazione e apertura PDF:}  
+		La UI admin richiama:
+		\begin{lstlisting}[language=bash]
+GET /api/admin/organizations/:organizationId/invoices
+GET /api/admin/organizations/:organizationId/invoices/:invoiceId/url
+		\end{lstlisting}
+		\begin{itemize}
+			\item La prima API restituisce l’elenco ordinato delle fatture caricate.
+			\item La seconda genera un link temporaneo per aprire il PDF in una nuova scheda.
+		\end{itemize}
+		
+		\item \textbf{Sicurezza e restrizioni d’accesso:}
+		\begin{itemize}
+			\item Tutte le API sono accessibili solo agli admin.
+			\item I link temporanei ai PDF hanno una durata limitata.
+			\item Il server verifica sempre che la fattura richiesta appartenga davvero all’organizzazione indicata.
+		\end{itemize}
+	\end{itemize}
+	
+	In sintesi: il backend gestisce controlli e dati, S3 conserva i file, e l'interfaccia permette all'admin di caricare e consultare facilmente le fatture, in modo sicuro e ordinato.
+	
+	
+	% Bibliografia
+\begin{thebibliography}{99}
+	
+	\bibitem{js_ts}
+	Slides: Introduzione a JavaScript e TypeScript.\\
+	\href{https://docs.google.com/presentation/d/1GdWtnTXBZurmDtBCj8OIYxnBs0JQKdddUtVCNT99ww/edit?usp=sharing}{link}
+	
+	\bibitem{react}
+	Slides: Introduzione a React.js.\\
+	\href{https://docs.google.com/presentation/d/1foY6sWeCDbQmmcg0U3g_uSfcB5thC879OXuc9vecxhA/edit?usp=sharing}{link}
+	
+	\bibitem{node_rest}
+	Slides: Node.js e REST API.\\
+	\href{https://docs.google.com/presentation/d/19a2yF37o0OQ94QMIQ8Lc4HEQzXFaxMgCGfDrvrPvJhA/edit#slide=id.p}{link}
+	
+	\bibitem{next_genyg}
+	Corso: Fullstack Web Development con NextJS.\\
+	\href{https://academy.getapper.com/p/fullstack-web-development-with-nextjs-github-circleci-sentry-and-aws-amplify?coupon_code=LUCKYBOY&product_id=4966974}{link}
+	
+	\bibitem{git}
+	Slides: Introduzione a Git.\\
+	\href{https://docs.google.com/presentation/d/1a6KdrzGwnMGbgCqy302i2_xlKIuyeovWsRJFBmgVsbY/edit?usp=sharing}{link}
+	\bibitem{github}
+	Video tutorial: Gestione progetti su GitHub.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F0569LLQJCX/github_projects_tutorial.mp4?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+	\bibitem{storypoints}
+	Guida: Sistema a Story Points.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F08RFFQMQKG/guida_agli_story_points.pdf?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+	\bibitem{saleassistant}
+	Video tutorial: Introduzione a SaleAssistant AI.\\
+	\href{https://fragmentssrl.slack.com/files/US6P4LCA0/F06T3DXL0TY/saleassistant_intro_tutorial.mp4?origin_team=TS9D8LBTQ&origin_channel=GV4SHLUV6}{link}
+	
+\end{thebibliography}
+	
+\end{document}

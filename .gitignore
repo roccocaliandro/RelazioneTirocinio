@@ -1,0 +1,14 @@
+# Local private files (kept out of version control)
+.private/
+
+# LaTeX build directory & intermediate files
+build/
+*.aux
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
